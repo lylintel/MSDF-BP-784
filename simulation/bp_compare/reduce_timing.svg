@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="934" viewBox="0 0 1600 934" role="img" aria-labelledby="title desc">
+  <title id="title">50 路 MSDF 点积：8 位数据逐拍时序对照</title>
+  <desc id="desc">第一拍送入最高数位。组合归约在第 21 拍锁存整字，可从 21 到 28 拍重新拆位。六级在线加法树在第 24 拍给出个位，ReLU 在 25 到 32 拍给出八个数位。</desc>
+  <style>
+    text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#172b39;font-size:19px}
+    .title{font-size:32px;font-weight:700}.section{font-size:21px;font-weight:700}
+    .small{font-size:17px;fill:#43596b}.num{font:17px Consolas,monospace;text-anchor:middle}
+    .times{font:18px Consolas,monospace;text-anchor:end;fill:#334959}
+    .label{font-size:17px;fill:white;font-weight:600;text-anchor:middle}
+    .a{color:#096c64;fill:#096c64}.b{color:#274f9b;fill:#274f9b}
+    .guide{stroke:#afbecc;stroke-width:1.2;stroke-dasharray:4 4}
+  </style>
+  <defs>
+    <pattern id="grid" width="36" height="16" patternUnits="userSpaceOnUse" x="260">
+      <path d="M0 0V16" stroke="#dce4ea" stroke-width="2"/>
+    </pattern>
+    <pattern id="clock" width="36" height="32" patternUnits="userSpaceOnUse" x="260" y="146">
+      <path d="M1 27V5H19V27H37" fill="none" stroke="#344c5a" stroke-width="2"/>
+    </pattern>
+    <g id="digits">
+      <rect width="288" height="32" rx="3" fill="currentColor"/>
+      <path d="M36 0V32 M72 0V32 M108 0V32 M144 0V32 M180 0V32 M216 0V32 M252 0V32" stroke="white" opacity=".55"/>
+      <g class="label">
+        <text class="label" x="18" y="23">d0</text><text class="label" x="54" y="23">d1</text>
+        <text class="label" x="90" y="23">d2</text><text class="label" x="126" y="23">d3</text>
+        <text class="label" x="162" y="23">d4</text><text class="label" x="198" y="23">d5</text>
+        <text class="label" x="234" y="23">d6</text><text class="label" x="270" y="23">d7</text>
+      </g>
+    </g>
+    <g id="stage">
+      <rect width="288" height="32" rx="3" fill="#dfe9fb" stroke="#5677b6"/>
+      <path d="M36 0V32 M72 0V32 M108 0V32 M144 0V32 M180 0V32 M216 0V32 M252 0V32" stroke="#9eb3dc"/>
+      <text class="num" x="18" y="22">d0</text><text class="num" x="270" y="22">d7</text>
+    </g>
+  </defs>
+  <rect width="1600" height="934" fill="white"/>
+  <text class="title" x="38" y="50">50 路 MSDF 点积：8 位数据逐拍时序对照</text>
+  <text class="small" x="40" y="85">10-50-1 输出层前向计算  /  E1 采入输入最高位，按上升沿后观察  /  每格 1 拍，d0 为个位，d7 的位权为 1/128</text>
+  <path d="M38 102H1560" stroke="#9fadb8"/>
+  <rect x="260" y="144" width="1152" height="682" fill="url(#grid)"/>
+  <path d="M1412 144V826" stroke="#dce4ea"/>
+  <text x="40" y="133" class="small">上升沿 E</text><text class="times" x="1556" y="133">E (clk)</text>
+  <text class="num" y="133" x="278 314 350 386 422 458 494 530 566">123456789</text>
+  <g class="num">
+    <text class="num" x="602" y="133">10</text><text class="num" x="638" y="133">11</text><text class="num" x="674" y="133">12</text>
+    <text class="num" x="710" y="133">13</text><text class="num" x="746" y="133">14</text><text class="num" x="782" y="133">15</text>
+    <text class="num" x="818" y="133">16</text><text class="num" x="854" y="133">17</text><text class="num" x="890" y="133">18</text>
+    <text class="num" x="926" y="133">19</text><text class="num" x="962" y="133">20</text><text class="num" x="998" y="133">21</text>
+    <text class="num" x="1034" y="133">22</text><text class="num" x="1070" y="133">23</text><text class="num" x="1106" y="133">24</text>
+    <text class="num" x="1142" y="133">25</text><text class="num" x="1178" y="133">26</text><text class="num" x="1214" y="133">27</text>
+    <text class="num" x="1250" y="133">28</text><text class="num" x="1286" y="133">29</text><text class="num" x="1322" y="133">30</text>
+    <text class="num" x="1358" y="133">31</text><text class="num" x="1394" y="133">32</text>
+  </g>
+  <text x="40" y="169">CLK</text><rect x="260" y="146" width="1152" height="32" fill="url(#clock)"/>
+  <path class="guide" d="M980 179V825 M1124 179V825 M1268 179V825"/>
+  <text x="40" y="218">50 路输入与权重</text><use xlink:href="#digits" x="260" y="195" color="#43596b"/>
+  <text x="570" y="217" class="small">同时输入 8 个数位，之后补零</text><text class="times" x="1556" y="218">1-8</text>
+  <text x="40" y="265">乘积 P/N 对齐位置</text>
+  <rect x="368" y="242" width="72" height="32" fill="#d8e1e7"/><text class="num" x="404" y="264">4, 2</text>
+  <use xlink:href="#digits" x="440" y="242" color="#43596b"/>
+  <rect x="728" y="242" width="252" height="32" fill="#e4ebf0"/><text class="small" x="854" y="264" text-anchor="middle">低位尾数（A 保留）</text>
+  <text class="times" x="1556" y="265">d0 @ 6</text>
+  <rect x="38" y="294" width="1522" height="42" fill="#e6f5f1"/>
+  <text x="50" y="322" class="section a">A  组合归约 + 移位累加</text><text x="1545" y="322" text-anchor="end" class="a">整字 E21 可用，若重新拆位则 E28 送完</text>
+  <text x="40" y="374">归约与累加寄存</text><rect x="404" y="351" width="612" height="32" rx="3" fill="#ccebe4" stroke="#459485"/>
+  <text x="710" y="374" text-anchor="middle" class="a">每拍累加 50 路数字和，E21 锁存量化激活值</text><text class="times" x="1556" y="374">5-21</text>
+  <text x="40" y="423">若下级按位读取</text><use class="a" xlink:href="#digits" x="980" y="400"/>
+  <text class="times" x="1556" y="423">21-28</text>
+  <rect x="38" y="453" width="1522" height="42" fill="#edf2fc"/>
+  <text x="50" y="481" class="section b">B  六级 MSDF_ADD + 在线 Clip ReLU</text><text x="1545" y="481" text-anchor="end" class="b">每级同位延迟 3 拍，图中仅标出 d0 至 d7</text>
+  <text x="40" y="532">L1　50 → 25</text><use xlink:href="#stage" x="548" y="509"/><text class="times" x="1556" y="532">9-16</text>
+  <text x="40" y="576">L2　25 → 13</text><use xlink:href="#stage" x="656" y="553"/><text class="times" x="1556" y="576">12-19</text>
+  <text x="40" y="620">L3　13 → 7</text><use xlink:href="#stage" x="764" y="597"/><text class="times" x="1556" y="620">15-22</text>
+  <text x="40" y="664">L4　7 → 4</text><use xlink:href="#stage" x="872" y="641"/><text class="times" x="1556" y="664">18-25</text>
+  <text x="40" y="708">L5　4 → 2</text><use xlink:href="#stage" x="980" y="685"/><text class="times" x="1556" y="708">21-28</text>
+  <text x="40" y="752">L6　2 → 1</text><use xlink:href="#stage" x="1088" y="729"/><text class="times" x="1556" y="752">24-31</text>
+  <text x="40" y="803">Clip ReLU 输出</text><use class="b" xlink:href="#digits" x="1124" y="780"/><text class="times" x="1556" y="803">25-32</text>
+  <path d="M38 837H1560" stroke="#9fadb8"/>
+  <text x="40" y="872" class="section">同为 8 个串行数位：A 在 E28 送完，B 在 E32 送完，相差 4 拍。</text>
+  <text x="40" y="906" class="small">A 的拆位窗口按 rails() 组合读取；B 为原工程模块按 50 路扩展的测试树。图示不含初始装载、下一寄存器采样或反向传播。</text>
+</svg>

@@ -9,9 +9,15 @@
 - [工程测试台](code/mac_test2/mac_test2.srcs/sim_1/new/TB_784_12_10.v)：验证图像预取、重读、写回和 100 张图像的地址回绕。
 - [评估脚本](simulation/mnist_accuracy)：独立的 XSim 训练、回测、测试和逐图评分。
 
+## 第四章：两种归约架构对照
+
+[实验代码与复现步骤](simulation/bp_compare/README.md) · [Excel 总表](docs/chapter4-experiments.xlsx) · [Word 总表](docs/chapter4-experiments.docx) · [PDF 总表](docs/chapter4-experiments.pdf) · [章节正文](docs/chapter4-msdf-bp.docx)
+
+第四章使用五组独立的小型网络，对比组合归约与全 MSDF 在线归约。其硬件目标为 XCKU060，与下文的 784 输入工程不同。五组均完成 RTL 验证，四组取得成对布线结果。
+
 ## 准备数据
 
-环境：Vivado 2024.2、Node.js 和 PowerShell。仓库不包含 MNIST、生成的 ROM、波形或历史实验数据。将 MNIST 的四个解压后 IDX 文件放在仓库根目录下的 `MNIST/MNIST/raw/`：
+环境：Vivado 2024.2、Node.js 和 PowerShell。仓库不包含 MNIST、生成的 ROM、波形或历史运行目录。将 MNIST 的四个解压后 IDX 文件放在仓库根目录下的 `MNIST/MNIST/raw/`：
 
 ```text
 train-images-idx3-ubyte

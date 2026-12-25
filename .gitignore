@@ -19,6 +19,10 @@
 *.csv
 *.pdf
 *.docx
+/simulation/bp_compare/runs/
+!/docs/chapter4-experiments.pdf
+!/docs/chapter4-experiments.docx
+/docs/~$*
 *.zip
 *.gz
 *.xpr
